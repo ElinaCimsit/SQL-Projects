@@ -113,6 +113,8 @@ The analysis answered questions such as:
 
 ## Key Insights
 
+> **Data note:** Revenue figures include orders of every status. The 109 cancelled orders amount to $14,532, or about 0.9% of total revenue.
+
 ### Female Customer Acquisition
 
 Among female customers:
