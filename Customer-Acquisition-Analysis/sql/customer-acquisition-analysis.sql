@@ -1,7 +1,7 @@
 /* 1) Check and Enable Foreign Key Constraints */
-PRAGMA foreign_keys;        -- якщо повертає 0 → FK вимкнені
-PRAGMA foreign_keys = ON;   -- вмикаємо FK для поточного підключення
-PRAGMA foreign_keys;        -- якщо повертає 1 → FK увімкнені
+PRAGMA foreign_keys;        -- returns 0 → foreign keys are disabled
+PRAGMA foreign_keys = ON;   -- enable foreign keys for the current connection
+PRAGMA foreign_keys;        -- returns 1 → foreign keys are enabled
 
 /* 2) Drop Existing Tables */
 DROP TABLE IF EXISTS orders;
@@ -42,7 +42,10 @@ CREATE TABLE orders (
 CREATE INDEX idx_orders_user_id     ON orders(user_id);
 CREATE INDEX idx_orders_order_date  ON orders(order_date);
 
-/* 6) Тop 5 Acquisition Channels Among Female Customers */
+-- Note: revenue in the queries below includes orders of every status.
+-- 109 cancelled orders ($14,532, about 0.9% of total revenue) are not excluded.
+
+/* 6) Top 5 Acquisition Channels Among Female Customers */
 select
    c.acquisition_channel
   ,count(distinct c.user_id) as female_users
@@ -80,7 +83,7 @@ limit 5;
 -- Conclusions:
 -- 1. This query shows the most effective acquisition channels among all customers.
 -- 2. The main performance metric is revenue.
--- 3. Channels with the highest revenue should be considered as priority channels for marketing investme
+-- 3. Channels with the highest revenue should be considered as priority channels for marketing investment.
 
 /* 8) Order Channels Performance */
 select
